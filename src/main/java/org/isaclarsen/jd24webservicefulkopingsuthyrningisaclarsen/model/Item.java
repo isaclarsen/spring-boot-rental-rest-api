@@ -25,7 +25,7 @@ public class Item {
     @Column
     private Boolean available;
 
-    @Column
+    @Column(name = "item_condition")
     @Enumerated(EnumType.STRING)
     private Condition condition;
 
