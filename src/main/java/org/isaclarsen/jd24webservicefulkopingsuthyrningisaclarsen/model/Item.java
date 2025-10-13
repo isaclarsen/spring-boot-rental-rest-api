@@ -3,6 +3,7 @@ package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.util.Date;
@@ -31,9 +32,11 @@ public class Item {
     private Integer pricePerDay;
 
     @Column(nullable = false)
+    @NotNull(message = "Availability must be included")
     private Boolean available;
 
     @Column(name = "item_condition",  nullable = false)
+    @NotNull(message = "Condition must be either NEW, GOOD or WORN")
     @Enumerated(EnumType.STRING)
     private Condition condition;
 

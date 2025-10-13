@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-//Fungerar korrekt, INGEN VALIDERING ÄN
+//Fungerar korrekt, håller på med loggning (får inte loggningen till fil)
 @RestController
 @Validated
 @RequestMapping("/api/item")
@@ -40,7 +40,9 @@ public class ItemController {
 
     @PostMapping
     public ResponseEntity<Item> addItem(@Valid @RequestBody Item item){
+        logger.info("POST to /api/item: " + item.getName());
         Item savedItem = itemService.addItem(item);
+        logger.info(item.getName() + " Created with id: " +  savedItem.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(savedItem);
     }
 
