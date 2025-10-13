@@ -40,6 +40,7 @@ public class ItemService {
 
     //Tror denna kommer behöva fixas.
     public Item updateItem(Item item){
+        item.setId(item.getId());
         return itemRepository.save(item);
     }
 

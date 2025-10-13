@@ -1,18 +1,26 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.controller;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Item;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service.ItemService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 //Fungerar korrekt, INGEN VALIDERING ÄN
 @RestController
+@Validated
 @RequestMapping("/api/item")
 public class ItemController {
+
+    private static final Logger logger = LoggerFactory.getLogger(ItemController.class);
 
     @Autowired
     private ItemService itemService;
@@ -26,18 +34,18 @@ public class ItemController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Item> findById(@PathVariable Integer id){
+    public ResponseEntity<Item> findById(@Min(1) @PathVariable Integer id){
         return ResponseEntity.ok(itemService.findItemById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Item> addItem(@RequestBody Item item){
+    public ResponseEntity<Item> addItem(@Valid @RequestBody Item item){
         Item savedItem = itemService.addItem(item);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedItem);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Item> updateItem(@PathVariable Integer id, @RequestBody Item item){
+    public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item){
         Item updatedItem = itemService.updateItem(item);
         return ResponseEntity.ok(updatedItem);
     }

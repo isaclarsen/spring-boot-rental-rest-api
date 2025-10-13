@@ -1,6 +1,9 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.util.Date;
 
@@ -13,26 +16,33 @@ public class Item {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column
+    @Column(nullable = false)
+    @NotBlank(message = "Name can't be blank")
+    @Size(min = 2, max = 50, message = "Name must be between 2 and 50 characters")
     private String name;
 
-    @Column
+    @Column(nullable = false)
+    @NotBlank(message = "Category can't be blank")
+    @Size(min = 2, max = 50, message = "Category must be between 2 and 50 characters")
     private String category;
 
-    @Column
+    @Column(nullable = false)
+    @Min(value = 10, message = "Item cost must be equal to or greater than 10kr")
     private Integer pricePerDay;
 
-    @Column
+    @Column(nullable = false)
     private Boolean available;
 
-    @Column(name = "item_condition")
+    @Column(name = "item_condition",  nullable = false)
     @Enumerated(EnumType.STRING)
     private Condition condition;
 
     @Column
+    @Min(value = 0, message = "Total rent count can't be negative")
     private Integer totalRentCount;
 
     @Column
+    @Temporal(TemporalType.TIMESTAMP)
     private Date lastRentedDate;
 
     public Item(Integer id, String name, String category, Integer pricePerDay, Boolean available, Condition condition, Integer totalRentCount, Date lastRentedDate) {
