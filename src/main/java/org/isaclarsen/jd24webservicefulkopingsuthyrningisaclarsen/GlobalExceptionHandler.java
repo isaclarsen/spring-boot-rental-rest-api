@@ -1,5 +1,6 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen;
 
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,6 +40,14 @@ public class GlobalExceptionHandler {
         if(e.getMessage().contains("Condition")){
             pd.setProperty("errors", "Condition must be either NEW, GOOD or WORN");
         }
+        return pd;
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ProblemDetail handleResourceNotFoundException(ResourceNotFoundException e) {
+        var pd = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        pd.setTitle("Resource Not Found");
+        pd.setDetail(e.getMessage());
         return pd;
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-//Fungerar korrekt, håller på med loggning (får inte loggningen till fil)
 @RestController
 @Validated
 @RequestMapping("/api/item")
@@ -30,32 +29,36 @@ public class ItemController {
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String category
     ){
+        logger.debug("GET to /api/item called with name: {} and category: {}", name, category);
         return ResponseEntity.ok(itemService.search(name, category));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Item> findById(@Min(1) @PathVariable Integer id){
+        logger.debug("GET to /api/item called with ID: {}", id);
         return ResponseEntity.ok(itemService.findItemById(id));
     }
 
     @PostMapping
     public ResponseEntity<Item> addItem(@Valid @RequestBody Item item){
-        logger.info("POST to /api/item: " + item.getName());
+        logger.info("POST to /api/item: {}", item.getName());
         Item savedItem = itemService.addItem(item);
-        logger.info(item.getName() + " Created with id: " +  savedItem.getId());
+        logger.info("{} Created with id: {}", item.getName(), savedItem.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(savedItem);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item){
+        item.setId(id);
         Item updatedItem = itemService.updateItem(item);
+        logger.info("{} Updated with id: {}", item.getName(), updatedItem.getId());
         return ResponseEntity.ok(updatedItem);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Item> deleteItem(@PathVariable Integer id){
-        Item deletedItem = itemService.findItemById(id);
-        itemService.deleteItem(deletedItem);
-        return ResponseEntity.ok(deletedItem);
+        itemService.deleteItem(id);
+        logger.info("Deleted with id: {}", id);
+        return ResponseEntity.noContent().build();
     }
 }

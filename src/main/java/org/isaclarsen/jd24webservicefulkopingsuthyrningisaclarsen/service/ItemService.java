@@ -1,7 +1,10 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service;
 
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.exception.ResourceNotFoundException;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Item;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.repository.ItemRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,11 +15,18 @@ import java.util.List;
 @Transactional
 public class ItemService {
 
+    private static final Logger logger = LoggerFactory.getLogger(ItemService.class);
+
     @Autowired
     private ItemRepository itemRepository;
 
     public Item findItemById(int id) {
-        return itemRepository.findById(id).orElse(null);
+        return itemRepository.findById(id)
+                .orElseThrow(() -> {
+                    String message = "Item with id " + id + " not found";
+                    logger.warn(message);
+                    throw new ResourceNotFoundException(message);
+                });
     }
 
     public List<Item> search(String name, String category){
@@ -35,16 +45,20 @@ public class ItemService {
     }
 
     public Item addItem(Item item){
-        return itemRepository.save(item);
+        Item savedItem = itemRepository.save(item);
+        logger.info("Item successfully saved with id: {}", savedItem.getId());
+        return savedItem;
     }
 
-    //Tror denna kommer behöva fixas.
     public Item updateItem(Item item){
-        item.setId(item.getId());
+        findItemById(item.getId());
+        logger.info("Item successfully updated with id: {}", item.getId());
         return itemRepository.save(item);
     }
 
-    public void deleteItem(Item item){
-        itemRepository.delete(item);
+    public void deleteItem(Integer id){
+        Item itemToDelete = findItemById(id);
+        logger.info("Item successfully deleted with id: {}", itemToDelete.getId());
+        itemRepository.delete(itemToDelete);
     }
 }
