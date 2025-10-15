@@ -29,7 +29,7 @@ public class ItemService {
                 });
     }
 
-    public List<Item> search(String name, String category){
+    public List<Item> searchItem(String name, String category){
         boolean hasName = name != null && !name.isBlank();
         boolean hasCategory = category != null && !category.isBlank();
 

@@ -8,8 +8,6 @@ import jakarta.validation.constraints.Size;
 
 import java.util.Date;
 
-
-//Attributerna klara, validera mer med annotations.
 @Entity
 public class Item {
 

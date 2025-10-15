@@ -1,6 +1,7 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -32,7 +33,7 @@ public class ItemController {
 
     @Operation(
             summary = "Get all items",
-            description = "Returns a list of all available items, can be filtered with name and category"
+            description = "Returns a list of all items, can be filtered with name and category"
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -44,11 +45,11 @@ public class ItemController {
 
     @GetMapping
     public ResponseEntity<List<Item>> searchItems(
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false) String category
+            @Parameter(description = "Filter items by name") @RequestParam(required = false) String name,
+            @Parameter(description = "Filter items by category") @RequestParam(required = false) String category
     ){
         logger.debug("GET to /api/item called with name: {} and category: {}", name, category);
-        return ResponseEntity.ok(itemService.search(name, category));
+        return ResponseEntity.ok(itemService.searchItem(name, category));
     }
 
     @Operation(
@@ -69,7 +70,7 @@ public class ItemController {
     })
 
     @GetMapping("/{id}")
-    public ResponseEntity<Item> findById(@Min(1) @PathVariable Integer id){
+    public ResponseEntity<Item> findItemById(@Min(1) @PathVariable Integer id){
         logger.debug("GET to /api/item called with ID: {}", id);
         return ResponseEntity.ok(itemService.findItemById(id));
     }
@@ -123,6 +124,7 @@ public class ItemController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item){
+        //Säkerställer så att rätt Item uppdateras
         item.setId(id);
         Item updatedItem = itemService.updateItem(item);
         logger.info("{} Updated with id: {}", item.getName(), updatedItem.getId());
@@ -148,7 +150,7 @@ public class ItemController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteItem(@PathVariable Integer id){
         itemService.deleteItem(id);
-        logger.info("Deleted with id: {}", id);
+        logger.info("Item deleted with id: {}", id);
         return ResponseEntity.noContent().build();
     }
 }

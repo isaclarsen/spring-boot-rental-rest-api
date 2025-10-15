@@ -69,3 +69,58 @@
 2025-10-15 14:45:38.170 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
 2025-10-15 14:45:38.170 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
 2025-10-15 14:45:39.696 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.668 seconds (process running for 1.858)
+2025-10-15 15:28:01.963 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 33933 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-15 15:28:01.964 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-15 15:28:01.964 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-15 15:28:03.439 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.619 seconds (process running for 1.823)
+2025-10-15 15:28:28.332 [http-nio-8080-exec-6] DEBUG o.i.j.controller.ItemController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:28:32.694 [http-nio-8080-exec-7] DEBUG o.i.j.controller.ItemController - GET to /api/user called with ID: 1
+2025-10-15 15:28:32.709 [http-nio-8080-exec-7] WARN  o.i.j.service.ItemService - Item with id 1 not found
+2025-10-15 15:42:47.480 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 37961 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-15 15:42:47.481 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-15 15:42:47.481 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-15 15:42:48.933 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.613 seconds (process running for 1.817)
+2025-10-15 15:43:02.671 [http-nio-8080-exec-2] DEBUG o.i.j.controller.ItemController - GET to /api/user called with ID: 1
+2025-10-15 15:43:02.703 [http-nio-8080-exec-2] WARN  o.i.j.service.ItemService - User with id 1 not found
+2025-10-15 15:45:06.672 [http-nio-8080-exec-4] INFO  o.i.j.controller.ItemController - POST to /api/user with ID: null
+2025-10-15 15:45:06.709 [http-nio-8080-exec-4] INFO  o.i.j.service.ItemService - User successfully saved with id: 1
+2025-10-15 15:45:06.709 [http-nio-8080-exec-4] INFO  o.i.j.controller.ItemController - User successfully created with ID: 1
+2025-10-15 15:47:42.816 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 39328 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-15 15:47:42.816 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-15 15:47:42.816 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-15 15:47:44.291 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.627 seconds (process running for 1.832)
+2025-10-15 15:47:54.126 [http-nio-8080-exec-2] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:48:25.935 [http-nio-8080-exec-3] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: karl and lastName: null
+2025-10-15 15:48:28.761 [http-nio-8080-exec-4] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: kar and lastName: null
+2025-10-15 15:48:46.428 [http-nio-8080-exec-5] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: Tork
+2025-10-15 15:48:49.449 [http-nio-8080-exec-6] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: Torkelsson
+2025-10-15 15:49:04.306 [http-nio-8080-exec-7] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: Karl and lastName: torkelsson
+2025-10-15 15:49:06.511 [http-nio-8080-exec-8] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: Karl and lastName: torkelsso
+2025-10-15 15:49:09.832 [http-nio-8080-exec-9] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:49:37.741 [http-nio-8080-exec-10] INFO  o.i.j.service.UserService - User successfully updated with id: 1
+2025-10-15 15:49:37.763 [http-nio-8080-exec-10] INFO  o.i.j.controller.UserController - User updated with id: 1
+2025-10-15 15:49:42.987 [http-nio-8080-exec-1] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:49:51.547 [http-nio-8080-exec-2] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: Karl and lastName: null
+2025-10-15 15:49:54.932 [http-nio-8080-exec-3] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: Håkansson and lastName: null
+2025-10-15 15:50:00.927 [http-nio-8080-exec-4] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: Håkansson
+2025-10-15 15:51:21.830 [http-nio-8080-exec-3] INFO  o.i.j.controller.UserController - POST to /api/user with ID: null
+2025-10-15 15:51:21.851 [http-nio-8080-exec-3] INFO  o.i.j.service.UserService - User successfully saved with id: 2
+2025-10-15 15:51:21.852 [http-nio-8080-exec-3] INFO  o.i.j.controller.UserController - User successfully created with ID: 2
+2025-10-15 15:51:26.897 [http-nio-8080-exec-4] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:52:14.311 [http-nio-8080-exec-5] INFO  o.i.j.controller.UserController - POST to /api/user with ID: null
+2025-10-15 15:52:14.324 [http-nio-8080-exec-5] INFO  o.i.j.service.UserService - User successfully saved with id: 3
+2025-10-15 15:52:14.324 [http-nio-8080-exec-5] INFO  o.i.j.controller.UserController - User successfully created with ID: 3
+2025-10-15 15:52:25.104 [http-nio-8080-exec-7] DEBUG o.i.j.controller.UserController - GET to /api/user called with ID: 2
+2025-10-15 15:52:44.629 [http-nio-8080-exec-6] INFO  o.i.j.service.UserService - User successfully updated with id: 2
+2025-10-15 15:52:44.639 [http-nio-8080-exec-6] INFO  o.i.j.controller.UserController - User updated with id: 2
+2025-10-15 15:52:48.002 [http-nio-8080-exec-8] DEBUG o.i.j.controller.UserController - GET to /api/user called with ID: 2
+2025-10-15 15:52:49.613 [http-nio-8080-exec-9] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 15:53:32.342 [http-nio-8080-exec-1] INFO  o.i.j.controller.UserController - POST to /api/user with ID: null
+2025-10-15 15:53:32.358 [http-nio-8080-exec-1] INFO  o.i.j.service.UserService - User successfully saved with id: 4
+2025-10-15 15:53:32.358 [http-nio-8080-exec-1] INFO  o.i.j.controller.UserController - User successfully created with ID: 4
+2025-10-15 15:53:35.948 [http-nio-8080-exec-2] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-15 16:07:37.703 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 44755 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-15 16:07:37.703 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-15 16:07:37.704 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-15 16:07:39.218 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.669 seconds (process running for 1.872)
+2025-10-15 16:08:53.012 [http-nio-8080-exec-7] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null

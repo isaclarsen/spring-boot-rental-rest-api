@@ -1,6 +1,10 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 //Attributerna klara, validera mer med annotations.
 @Entity
@@ -9,16 +13,30 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column
-    private String firstName;
-    @Column
-    private String lastName;
-    @Column
-    private String email;
-    @Column
-    private Integer phone;
 
-    public User(Integer id, String firstName, String lastName, String email, Integer phone){
+    @Column(nullable = false)
+    @NotBlank(message = "First name can't be empty")
+    @Size(min = 2, max = 30, message = "First name must be between 2 and 30 characters")
+    private String firstName;
+
+    @Column(nullable = false)
+    @NotBlank(message = "Last name can't be empty")
+    @Size(min = 2, max = 30, message = "Last name must be between 2 and 30 characters")
+    private String lastName;
+
+    @Column(unique = true)
+    @Email
+    @NotBlank(message = "Email can't be empty")
+    private String email;
+
+    @Column(unique = true)
+    @Pattern(
+            regexp = "^\\+[1-9]\\d{1,14}$",
+            message = "You have to enter the phone number in international format (E.164)."
+    )
+    private String phone;
+
+    public User(Integer id, String firstName, String lastName, String email, String phone){
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -61,11 +79,11 @@ public class User {
         this.email = email;
     }
 
-    public Integer getPhone() {
+    public String getPhone() {
         return phone;
     }
 
-    public void setPhone(Integer phone) {
+    public void setPhone(String phone) {
         this.phone = phone;
     }
 }
