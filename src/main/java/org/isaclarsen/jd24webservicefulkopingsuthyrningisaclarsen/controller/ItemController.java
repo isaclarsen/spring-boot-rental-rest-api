@@ -1,5 +1,11 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Item;
@@ -24,6 +30,18 @@ public class ItemController {
     @Autowired
     private ItemService itemService;
 
+    @Operation(
+            summary = "Get all items",
+            description = "Returns a list of all available items, can be filtered with name and category"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = Item.class)))
+            )
+    })
+
     @GetMapping
     public ResponseEntity<List<Item>> searchItems(
             @RequestParam(required = false) String name,
@@ -33,11 +51,45 @@ public class ItemController {
         return ResponseEntity.ok(itemService.search(name, category));
     }
 
+    @Operation(
+            summary = "Get a specific item by ID",
+            description = "Returns a object of item"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(schema = @Schema(implementation = Item.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No item found",
+                    content = @Content
+            )
+    })
+
     @GetMapping("/{id}")
     public ResponseEntity<Item> findById(@Min(1) @PathVariable Integer id){
         logger.debug("GET to /api/item called with ID: {}", id);
         return ResponseEntity.ok(itemService.findItemById(id));
     }
+
+    @Operation(
+            summary = "Create a new item",
+            description = "Create a new item and post to backend. Id is generated automatically. \n Condition is ENUM: NEW, GOOD, WORN."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Item created successfully",
+                    content = @Content(schema = @Schema(implementation = Item.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "One or more fields are invalid",
+                    content = @Content
+            )
+    })
 
     @PostMapping
     public ResponseEntity<Item> addItem(@Valid @RequestBody Item item){
@@ -47,6 +99,28 @@ public class ItemController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedItem);
     }
 
+    @Operation(
+            summary = "Update item",
+            description = "Update item in backend"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(schema = @Schema(implementation = Item.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "One or more fields are invalid",
+                    content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No items found",
+                    content = @Content
+            )
+    })
+
     @PutMapping("/{id}")
     public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item){
         item.setId(id);
@@ -55,8 +129,24 @@ public class ItemController {
         return ResponseEntity.ok(updatedItem);
     }
 
+    @Operation(
+            summary = "Delete item",
+            description = "Delete item in backend, does not return any content"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "204",
+                    description = "Item deleted successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No item found",
+                    content = @Content
+            )
+    })
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Item> deleteItem(@PathVariable Integer id){
+    public ResponseEntity<Void> deleteItem(@PathVariable Integer id){
         itemService.deleteItem(id);
         logger.info("Deleted with id: {}", id);
         return ResponseEntity.noContent().build();

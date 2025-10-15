@@ -1,6 +1,5 @@
-package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen;
+package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.exception;
 
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
