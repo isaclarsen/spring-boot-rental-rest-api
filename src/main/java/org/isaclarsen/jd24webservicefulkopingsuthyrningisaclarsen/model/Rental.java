@@ -2,7 +2,7 @@ package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 //Attributerna klara, validera mer med annotations.
 @Entity
@@ -21,21 +21,18 @@ public class Rental {
     private Item item;
 
     @Column
-    private Date startDate;
+    private LocalDate startDate;
 
     @Column
-    private Date endDate;
+    private LocalDate endDate;
 
-    @Column
-    private Boolean isActive;
 
-    public Rental(Integer id, User user, Item item, Date startDate, Date endDate, Boolean isActive) {
+    public Rental(Integer id, User user, Item item, LocalDate startDate, LocalDate endDate, Boolean isActive) {
         this.id = id;
         this.user = user;
         this.item = item;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.isActive = isActive;
     }
 
     public Rental() {
@@ -65,27 +62,19 @@ public class Rental {
         this.item = item;
     }
 
-    public Date getStartDate() {
+    public LocalDate getStartDate() {
         return startDate;
     }
 
-    public void setStartDate(Date startDate) {
+    public void setStartDate(LocalDate startDate) {
         this.startDate = startDate;
     }
 
-    public Date getEndDate() {
+    public LocalDate getEndDate() {
         return endDate;
     }
 
-    public void setEndDate(Date endDate) {
+    public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
-    }
-
-    public Boolean getActive() {
-        return isActive;
-    }
-
-    public void setActive(Boolean active) {
-        isActive = active;
     }
 }

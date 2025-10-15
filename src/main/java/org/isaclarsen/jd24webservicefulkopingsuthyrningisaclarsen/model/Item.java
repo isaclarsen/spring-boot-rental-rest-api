@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -43,10 +44,9 @@ public class Item {
     private Integer totalRentCount;
 
     @Column
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date lastRentedDate;
+    private LocalDate lastRentedDate;
 
-    public Item(Integer id, String name, String category, Integer pricePerDay, Boolean available, Condition condition, Integer totalRentCount, Date lastRentedDate) {
+    public Item(Integer id, String name, String category, Integer pricePerDay, Boolean available, Condition condition, Integer totalRentCount, LocalDate lastRentedDate) {
         this.id = id;
         this.name = name;
         this.category = category;
@@ -116,11 +116,11 @@ public class Item {
         this.totalRentCount = totalRentCount;
     }
 
-    public Date getLastRentedDate() {
+    public LocalDate getLastRentedDate() {
         return lastRentedDate;
     }
 
-    public void setLastRentedDate(Date lastRentedDate) {
+    public void setLastRentedDate(LocalDate lastRentedDate) {
         this.lastRentedDate = lastRentedDate;
     }
 }
