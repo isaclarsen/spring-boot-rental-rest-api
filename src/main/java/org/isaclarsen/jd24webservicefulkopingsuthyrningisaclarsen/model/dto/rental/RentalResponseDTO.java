@@ -49,7 +49,7 @@ public class RentalResponseDTO {
         this.item = item;
     }
 
-    //Skapar en summering av User för att kunna hämta det i kontroller/service och inte läcka andra sårbara attributer.
+    //Skapar en summering av User och visar i response för GET rental utan att läcka andra sårbara attributer från User.
     public static class UserSummaryDto {
         private Integer id;
         private String firstName;
@@ -63,7 +63,7 @@ public class RentalResponseDTO {
         public void setLastName(String lastName) { this.lastName = lastName; }
     }
 
-    //Skapar en summering av Item för att kunna hämta det i kontroller/service och inte läcka andra sårbara attributer.
+    //Skapar en summering av Item och visar i response för GET /api/rental utan att läcka andra sårbara attributer från Item.
     public static class ItemSummaryDto {
         private Integer id;
         private String name;

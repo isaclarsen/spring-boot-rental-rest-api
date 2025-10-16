@@ -34,9 +34,9 @@ public class Item {
     @Enumerated(EnumType.STRING)
     private Condition condition;
 
-    @Column
+    @Column(nullable = false)
     @Min(value = 0, message = "Total rent count can't be negative")
-    private Integer totalRentCount;
+    private Integer totalRentCount = 0;
 
     @Column
     private LocalDate lastRentedDate;

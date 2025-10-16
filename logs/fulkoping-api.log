@@ -458,3 +458,10 @@
 2025-10-16 14:36:43.961 [http-nio-8080-exec-5] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
 2025-10-16 14:37:03.982 [http-nio-8080-exec-7] ERROR o.i.j.security.AuthenticationService - Invalid API KEY header
 2025-10-16 14:37:07.187 [http-nio-8080-exec-8] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-16 14:49:21.225 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 33504 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-16 14:49:21.225 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-16 14:49:21.226 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-16 14:49:21.666 [main] DEBUG o.i.j.security.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2025-10-16 14:49:22.637 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.545 seconds (process running for 1.736)
+2025-10-16 14:53:51.564 [http-nio-8080-exec-2] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-16 14:54:04.240 [http-nio-8080-exec-3] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null
