@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 @Entity
 public class Item {
@@ -30,10 +29,6 @@ public class Item {
     @Min(value = 10, message = "Item cost must be equal to or greater than 10kr")
     private Integer pricePerDay;
 
-    @Column(nullable = false)
-    @NotNull(message = "Availability must be included")
-    private Boolean available;
-
     @Column(name = "item_condition",  nullable = false)
     @NotNull(message = "Condition must be either NEW, GOOD or WORN")
     @Enumerated(EnumType.STRING)
@@ -46,12 +41,11 @@ public class Item {
     @Column
     private LocalDate lastRentedDate;
 
-    public Item(Integer id, String name, String category, Integer pricePerDay, Boolean available, Condition condition, Integer totalRentCount, LocalDate lastRentedDate) {
+    public Item(Integer id, String name, String category, Integer pricePerDay, Condition condition, Integer totalRentCount, LocalDate lastRentedDate) {
         this.id = id;
         this.name = name;
         this.category = category;
         this.pricePerDay = pricePerDay;
-        this.available = available;
         this.condition = condition;
         this.totalRentCount = totalRentCount;
         this.lastRentedDate = lastRentedDate;
@@ -90,14 +84,6 @@ public class Item {
 
     public void setPricePerDay(Integer pricePerDay) {
         this.pricePerDay = pricePerDay;
-    }
-
-    public Boolean getAvailable() {
-        return available;
-    }
-
-    public void setAvailable(Boolean available) {
-        this.available = available;
     }
 
     public Condition getCondition() {

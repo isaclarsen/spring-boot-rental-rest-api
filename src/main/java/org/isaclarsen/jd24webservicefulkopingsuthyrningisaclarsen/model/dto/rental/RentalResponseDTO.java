@@ -1,4 +1,4 @@
-package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental;
+package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental;
 
 import java.time.LocalDate;
 

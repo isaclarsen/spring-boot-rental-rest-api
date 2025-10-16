@@ -40,6 +40,11 @@ public class ItemController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = Item.class)))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -61,6 +66,11 @@ public class ItemController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(schema = @Schema(implementation = Item.class))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",
@@ -89,6 +99,11 @@ public class ItemController {
                     responseCode = "400",
                     description = "One ore more fields are invalid in request body, read the response body for more information",
                     content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -116,6 +131,11 @@ public class ItemController {
                     content = @Content
             ),
             @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
+            ),
+            @ApiResponse(
                     responseCode = "404",
                     description = "No items found",
                     content = @Content
@@ -139,6 +159,11 @@ public class ItemController {
             @ApiResponse(
                     responseCode = "204",
                     description = "Item deleted successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",

@@ -41,6 +41,11 @@ public class UserController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = User.class)))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -62,6 +67,11 @@ public class UserController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(schema = @Schema(implementation = User.class))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",
@@ -90,6 +100,11 @@ public class UserController {
                     responseCode = "400",
                     description = "One ore more fields are invalid in request body, read the response body for more information",
                     content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -117,6 +132,11 @@ public class UserController {
                     content = @Content
             ),
             @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
+            ),
+            @ApiResponse(
                     responseCode = "404",
                     description = "No user found",
                     content = @Content
@@ -139,6 +159,11 @@ public class UserController {
             @ApiResponse(
                     responseCode = "204",
                     description = "User deleted successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",

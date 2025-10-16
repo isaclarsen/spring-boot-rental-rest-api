@@ -8,11 +8,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.CreateRentalRequestDTO;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.RentalResponseDTO;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.UpdateRentalRequestDTO;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Rental;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.User;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.CreateRentalRequestDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.RentalResponseDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.UpdateRentalRequestDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service.RentalService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,6 +41,11 @@ public class RentalController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(array = @ArraySchema(schema = @Schema(implementation = RentalResponseDTO.class)))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -61,6 +64,11 @@ public class RentalController {
                     responseCode = "200",
                     description = "Successful operation",
                     content = @Content(schema = @Schema(implementation = RentalResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",
@@ -90,6 +98,11 @@ public class RentalController {
                     responseCode = "400",
                     description = "One ore more fields are invalid in request body, read the response body for more information",
                     content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             )
     })
 
@@ -116,6 +129,11 @@ public class RentalController {
                     content = @Content
             ),
             @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
+            ),
+            @ApiResponse(
                     responseCode = "404",
                     description = "No rental found",
                     content = @Content
@@ -137,6 +155,11 @@ public class RentalController {
             @ApiResponse(
                     responseCode = "204",
                     description = "User deleted successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "401",
+                    description = "Unauthorized. Invalid API Key",
+                    content = @Content
             ),
             @ApiResponse(
                     responseCode = "404",

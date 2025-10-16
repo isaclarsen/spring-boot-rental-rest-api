@@ -1,8 +1,8 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service;
 
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.CreateRentalRequestDTO;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.RentalResponseDTO;
-import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.UpdateRentalRequestDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.CreateRentalRequestDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.RentalResponseDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.UpdateRentalRequestDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.exception.ResourceNotFoundException;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Item;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Rental;
@@ -65,13 +65,20 @@ public class RentalService {
                     throw new ResourceNotFoundException(message);
                 });
 
-        if(!item.getAvailable()){
-            String message = "Item: " + item.getName() + "is not available";
+        List<Rental> overlappingRentals = rentalRepository.findByItemIdAndEndDateAfterAndStartDateBefore(
+                rentalDto.getItemId(),
+                rentalDto.getStartDate(),
+                rentalDto.getEndDate()
+        );
+
+        if (!overlappingRentals.isEmpty()) {
+            String message = "Item with id: " + rentalDto.getItemId() + "is already rented out between " + rentalDto.getStartDate() + " and " + rentalDto.getEndDate();
             logger.warn(message);
             throw new ResourceNotFoundException(message);
-        }else{
-            item.setAvailable(false);
         }
+
+        item.setLastRentedDate(rentalDto.getStartDate());
+        item.setTotalRentCount(item.getTotalRentCount() + 1);
 
         itemRepository.save(item);
 
@@ -117,7 +124,6 @@ public class RentalService {
                     logger.warn(message);
                     throw new ResourceNotFoundException(message);
                 });
-        item.setAvailable(true);
 
         rentalRepository.delete(rentalToDelete);
         logger.info("Rental successfully deleted with id: {}", id);
