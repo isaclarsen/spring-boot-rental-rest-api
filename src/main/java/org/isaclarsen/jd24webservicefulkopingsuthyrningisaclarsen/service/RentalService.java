@@ -75,7 +75,7 @@ public class RentalService {
 
         itemRepository.save(item);
 
-        //Översätter från dto till rental entitet
+        //Översätter från dto till rental entitet för att kunna spara i databas.
         Rental rental = new Rental();
         rental.setItem(item);
         rental.setUser(user);
@@ -133,7 +133,7 @@ public class RentalService {
         RentalResponseDTO.UserSummaryDto userSummaryDto = new RentalResponseDTO.UserSummaryDto();
         userSummaryDto.setId(rental.getUser().getId());
         userSummaryDto.setFirstName(rental.getUser().getFirstName());
-        userSummaryDto.setlastName(rental.getUser().getLastName());
+        userSummaryDto.setLastName(rental.getUser().getLastName());
 
         RentalResponseDTO.ItemSummaryDto itemSummaryDto = new RentalResponseDTO.ItemSummaryDto();
         itemSummaryDto.setId(rental.getItem().getId());

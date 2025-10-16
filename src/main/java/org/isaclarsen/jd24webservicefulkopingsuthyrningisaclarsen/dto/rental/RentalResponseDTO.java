@@ -1,8 +1,5 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental;
 
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-
 import java.time.LocalDate;
 
 public class RentalResponseDTO {
@@ -52,7 +49,7 @@ public class RentalResponseDTO {
         this.item = item;
     }
 
-    //Skapar en summering av User för att kunna hämta det i kontrollern och inte läcka andra sårbara attributer.
+    //Skapar en summering av User för att kunna hämta det i kontroller/service och inte läcka andra sårbara attributer.
     public static class UserSummaryDto {
         private Integer id;
         private String firstName;
@@ -60,13 +57,13 @@ public class RentalResponseDTO {
 
         public Integer getId() { return id; }
         public void setId(Integer id) { this.id = id; }
-        public String getfirstName() { return this.firstName = firstName; }
+        public String getFirstName() { return this.firstName = firstName; }
         public void setFirstName(String fullName) { this.firstName = fullName; }
-        public String getlastName() { return this.lastName = lastName; }
-        public void setlastName(String lastName) { this.lastName = lastName; }
+        public String getLastName() { return this.lastName = lastName; }
+        public void setLastName(String lastName) { this.lastName = lastName; }
     }
 
-    //Skapar en summering av Item för att kunna hämta det i kontrollern och inte läcka andra sårbara attributer.
+    //Skapar en summering av Item för att kunna hämta det i kontroller/service och inte läcka andra sårbara attributer.
     public static class ItemSummaryDto {
         private Integer id;
         private String name;

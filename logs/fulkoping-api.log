@@ -287,3 +287,32 @@
 2025-10-15 21:06:56.613 [http-nio-8080-exec-9] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 2 and Item ID: 6
 2025-10-15 21:06:56.647 [http-nio-8080-exec-9] INFO  o.i.j.service.RentalService - Successfully created new rental with ID: 7
 2025-10-15 21:07:03.378 [http-nio-8080-exec-10] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-16 11:45:21.157 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 25919 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-16 11:45:21.158 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-16 11:45:21.158 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-16 11:45:22.719 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.741 seconds (process running for 1.985)
+2025-10-16 11:45:38.245 [http-nio-8080-exec-2] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-16 11:46:56.375 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 26019 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-16 11:46:56.375 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-16 11:46:56.376 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-16 11:46:57.870 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.674 seconds (process running for 1.876)
+2025-10-16 11:47:22.164 [http-nio-8080-exec-5] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-16 11:48:19.122 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 26098 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-16 11:48:19.123 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-16 11:48:19.123 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-16 11:48:20.655 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.686 seconds (process running for 1.891)
+2025-10-16 11:52:09.465 [http-nio-8080-exec-7] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 4
+2025-10-16 11:52:09.504 [http-nio-8080-exec-7] WARN  o.i.j.service.RentalService - Rental with id 4 not found
+2025-10-16 11:52:12.100 [http-nio-8080-exec-8] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 5
+2025-10-16 11:52:12.113 [http-nio-8080-exec-8] WARN  o.i.j.service.RentalService - Rental with id 5 not found
+2025-10-16 11:52:12.821 [http-nio-8080-exec-9] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 6
+2025-10-16 11:52:12.833 [http-nio-8080-exec-9] WARN  o.i.j.service.RentalService - Rental with id 6 not found
+2025-10-16 11:52:13.699 [http-nio-8080-exec-10] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 7
+2025-10-16 11:52:17.463 [http-nio-8080-exec-1] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 0
+2025-10-16 11:52:17.473 [http-nio-8080-exec-1] WARN  o.i.j.service.RentalService - Rental with id 0 not found
+2025-10-16 11:52:19.393 [http-nio-8080-exec-2] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: -1
+2025-10-16 11:52:19.403 [http-nio-8080-exec-2] WARN  o.i.j.service.RentalService - Rental with id -1 not found
+2025-10-16 12:01:23.390 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 26588 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-16 12:01:23.390 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-16 12:01:23.390 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-16 12:01:24.855 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.619 seconds (process running for 1.829)

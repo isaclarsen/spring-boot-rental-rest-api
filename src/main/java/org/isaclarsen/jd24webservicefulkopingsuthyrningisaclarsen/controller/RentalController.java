@@ -1,9 +1,18 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.CreateRentalRequestDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.RentalResponseDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.dto.rental.UpdateRentalRequestDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Rental;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.User;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service.RentalService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,18 +34,64 @@ public class RentalController {
     @Autowired
     private RentalService rentalService;
 
+    @Operation(
+            summary = "Get all rentals",
+            description = "Returns a list of all rentals."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = RentalResponseDTO.class)))
+            )
+    })
+
     @GetMapping
     public List<RentalResponseDTO> findAll() {
         logger.debug("GET request to /api/rental called");
         return rentalService.findAllRentals();
     }
 
+    @Operation(
+            summary = "Get a specific rental by ID",
+            description = "Returns a object of a rental"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(schema = @Schema(implementation = RentalResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No rental found",
+                    content = @Content
+            )
+    })
+
     @GetMapping("/{id}")
-    public ResponseEntity<RentalResponseDTO> findRentalById(@PathVariable Integer id) {
+    public ResponseEntity<RentalResponseDTO> findRentalById(@Min(1) @PathVariable Integer id) {
         logger.info("GET request to /api/rental called with id: " + id);
         RentalResponseDTO responseDto = rentalService.findRentalById(id);
         return ResponseEntity.ok(responseDto);
     }
+
+    @Operation(
+            summary = "Create a new rental",
+            description = "Creates a new rental and post to backend. Id is generated automatically."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "Rental created successfully",
+                    content = @Content(schema = @Schema(implementation = RentalResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "One ore more fields are invalid in request body, read the response body for more information",
+                    content = @Content
+            )
+    })
 
     @PostMapping
     public ResponseEntity<RentalResponseDTO> addRental(@Valid @RequestBody CreateRentalRequestDTO rentalDto) {
@@ -45,12 +100,50 @@ public class RentalController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedRental);
     }
 
+    @Operation(
+            summary = "Update rental",
+            description = "Update rental in backend"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Successful operation",
+                    content = @Content(schema = @Schema(implementation = RentalResponseDTO.class))
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "One ore more fields are invalid in request body, read the response body for more information",
+                    content = @Content
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No rental found",
+                    content = @Content
+            )
+    })
+
     @PutMapping("/{id}")
     public ResponseEntity<RentalResponseDTO> updateRental(@Valid @RequestBody UpdateRentalRequestDTO rentalDto, @PathVariable Integer id) {
         logger.info("PUT request recieved to /api/rental called with id: " + id);
         RentalResponseDTO updatedRental = rentalService.updateRental(id, rentalDto);
         return ResponseEntity.ok(updatedRental);
     }
+
+    @Operation(
+            summary = "Delete rental",
+            description = "Delete rental in backend, does not return any content"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "204",
+                    description = "User deleted successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "No user found",
+                    content = @Content
+            )
+    })
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRental(@PathVariable Integer id) {

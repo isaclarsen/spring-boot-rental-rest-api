@@ -87,7 +87,7 @@ public class ItemController {
             ),
             @ApiResponse(
                     responseCode = "400",
-                    description = "One or more fields are invalid",
+                    description = "One ore more fields are invalid in request body, read the response body for more information",
                     content = @Content
             )
     })
@@ -112,7 +112,7 @@ public class ItemController {
             ),
             @ApiResponse(
                     responseCode = "400",
-                    description = "One or more fields are invalid",
+                    description = "One ore more fields are invalid in request body, read the response body for more information",
                     content = @Content
             ),
             @ApiResponse(
