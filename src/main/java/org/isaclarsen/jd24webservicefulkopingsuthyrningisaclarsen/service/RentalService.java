@@ -1,5 +1,6 @@
 package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.service;
 
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.mapper.RentalDTOMapper;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.CreateRentalRequestDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.RentalResponseDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.UpdateRentalRequestDTO;
@@ -23,29 +24,35 @@ public class RentalService {
 
     private static final Logger logger = LoggerFactory.getLogger(RentalService.class);
 
+    private final RentalRepository rentalRepository;
+    private final ItemRepository itemRepository;
+    private final UserRepository userRepository;
+    private final RentalDTOMapper rentalDTOMapper;
+
+    //Contructor injection
     @Autowired
-    private RentalRepository rentalRepository;
-    @Autowired
-    private ItemRepository itemRepository;
-    @Autowired
-    private UserRepository userRepository;
+    public RentalService(RentalRepository rentalRepository, ItemRepository itemRepository, UserRepository userRepository, RentalDTOMapper rentalDTOMapper) {
+        this.rentalRepository = rentalRepository;
+        this.itemRepository = itemRepository;
+        this.userRepository = userRepository;
+        this.rentalDTOMapper = rentalDTOMapper;
+    }
 
     public RentalResponseDTO findRentalById(Integer id) {
-
-        RentalResponseDTO foundRental = convertEntityToResponseDTO(rentalRepository.findById(id)
+        return rentalRepository.findById(id)
+                .map(rentalDTOMapper)
                 .orElseThrow(() -> {
-                    String message = "Rental with id " + id + " not found";
-                    logger.warn(message);
+                    String message = "Rental with id: " + id + " not found";
+                    logger.error(message);
                     throw new ResourceNotFoundException(message);
-                }));
-        return foundRental;
+                });
     }
 
     public List<RentalResponseDTO> findAllRentals() {
         //Hämtar alla rental entiteter från databasen och omvandlar till responseDTOs
         return rentalRepository.findAll()
                 .stream()
-                .map(this::convertEntityToResponseDTO)
+                .map(rentalDTOMapper)
                 .collect(Collectors.toList());
     }
 
@@ -92,7 +99,7 @@ public class RentalService {
         rentalRepository.save(rental);
         logger.info("Successfully created new rental with ID: {}", rental.getId());
 
-        return convertEntityToResponseDTO(rental);
+        return rentalDTOMapper.apply(rental);
     }
 
     public RentalResponseDTO updateRental(Integer id, UpdateRentalRequestDTO rentalDto) {
@@ -108,7 +115,7 @@ public class RentalService {
 
         Rental updatedRental = rentalRepository.save(rentalToUpdate);
         logger.info("Rental successfully updated with id: {}", id);
-        return convertEntityToResponseDTO(updatedRental);
+        return rentalDTOMapper.apply(updatedRental);
     }
 
     public void deleteRental(Integer id) {
@@ -127,28 +134,6 @@ public class RentalService {
 
         rentalRepository.delete(rentalToDelete);
         logger.info("Rental successfully deleted with id: {}", id);
-    }
-
-    //Översätter en rental entitet till rentalResponseDTO
-    private RentalResponseDTO convertEntityToResponseDTO(Rental rental) {
-        RentalResponseDTO responseDTO = new RentalResponseDTO();
-        responseDTO.setId(rental.getId());
-        responseDTO.setStartDate(rental.getStartDate());
-        responseDTO.setEndDate(rental.getEndDate());
-
-        RentalResponseDTO.UserSummaryDto userSummaryDto = new RentalResponseDTO.UserSummaryDto();
-        userSummaryDto.setId(rental.getUser().getId());
-        userSummaryDto.setFirstName(rental.getUser().getFirstName());
-        userSummaryDto.setLastName(rental.getUser().getLastName());
-
-        RentalResponseDTO.ItemSummaryDto itemSummaryDto = new RentalResponseDTO.ItemSummaryDto();
-        itemSummaryDto.setId(rental.getItem().getId());
-        itemSummaryDto.setName(rental.getItem().getName());
-
-        responseDTO.setUser(userSummaryDto);
-        responseDTO.setItem(itemSummaryDto);
-
-        return responseDTO;
     }
 
 }

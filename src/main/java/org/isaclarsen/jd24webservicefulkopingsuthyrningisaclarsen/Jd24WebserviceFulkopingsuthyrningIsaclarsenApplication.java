@@ -13,14 +13,11 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 
 /*
 TODO:
--Kolla om det behövs mer logik för dubbelbokning
--API nyckel
--Säkerställ att att sakerna som hyrs ut inte kan hyras ut till flera personer på samma gång. Det är viktigt
-att kunna se vem som har hyrt en sak historiskt utifall det visar sig att den har blivit skadad.
+-README.md
  */
 
-@SpringBootApplication(exclude = {SecurityAutoConfiguration.class, UserDetailsServiceAutoConfiguration.class})
-//Authentication swagger för att kunna göra anrop i docs.
+@SpringBootApplication
+//Authentication i swagger för att kunna göra anrop i docs.
 @SecurityScheme(
         name = "apiKeyAuth",
         type = SecuritySchemeType.APIKEY,
