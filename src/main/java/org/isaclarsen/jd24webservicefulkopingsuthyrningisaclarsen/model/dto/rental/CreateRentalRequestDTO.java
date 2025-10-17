@@ -16,7 +16,7 @@ public class CreateRentalRequestDTO {
 
     @NotNull(message = "Start date can't be null")
     @FutureOrPresent(message = "Start date must be today or in the future")
-    private LocalDate  startDate;
+    private LocalDate startDate;
 
     @NotNull(message = "End date can't be null")
     @FutureOrPresent(message = "End date must be today or in the future")

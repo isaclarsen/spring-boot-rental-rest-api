@@ -90,11 +90,7 @@ public class RentalService {
         itemRepository.save(item);
 
         //Översätter från dto till rental entitet för att kunna spara i databas.
-        Rental rental = new Rental();
-        rental.setItem(item);
-        rental.setUser(user);
-        rental.setStartDate(rentalDto.getStartDate());
-        rental.setEndDate(rentalDto.getEndDate());
+        Rental rental = rentalDTOMapper.toEntity(rentalDto, user, item);
 
         rentalRepository.save(rental);
         logger.info("Successfully created new rental with ID: {}", rental.getId());
@@ -104,14 +100,13 @@ public class RentalService {
 
     public RentalResponseDTO updateRental(Integer id, UpdateRentalRequestDTO rentalDto) {
         Rental rentalToUpdate = rentalRepository.findById(id)
-                        .orElseThrow(() -> {
-                            String message = "Rental with id " + id + " not found";
-                            logger.warn(message);
-                            throw new ResourceNotFoundException(message);
-                        });
+                .orElseThrow(() -> {
+                    String message = "Rental with id " + id + " not found";
+                    logger.warn(message);
+                    throw new ResourceNotFoundException(message);
+                });
 
-        rentalToUpdate.setStartDate(rentalDto.getStartDate());
-        rentalToUpdate.setEndDate(rentalDto.getEndDate());
+        rentalDTOMapper.updateEntityFromDTO(rentalToUpdate, rentalDto);
 
         Rental updatedRental = rentalRepository.save(rentalToUpdate);
         logger.info("Rental successfully updated with id: {}", id);
@@ -120,11 +115,11 @@ public class RentalService {
 
     public void deleteRental(Integer id) {
         Rental rentalToDelete = rentalRepository.findById(id)
-                        .orElseThrow(() -> {
-                            String message = "Rental with id " + id + " not found";
-                            logger.warn(message);
-                            throw new ResourceNotFoundException(message);
-                        });
+                .orElseThrow(() -> {
+                    String message = "Rental with id " + id + " not found";
+                    logger.warn(message);
+                    throw new ResourceNotFoundException(message);
+                });
         Item item = itemRepository.findById(rentalToDelete.getItem().getId())
                 .orElseThrow(() -> {
                     String message = "Item with id " + rentalToDelete.getItem().getId() + " not found";

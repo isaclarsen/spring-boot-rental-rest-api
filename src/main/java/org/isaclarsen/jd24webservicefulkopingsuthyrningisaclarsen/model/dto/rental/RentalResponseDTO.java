@@ -2,6 +2,7 @@ package org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.ren
 
 import java.time.LocalDate;
 
+//Response dto för rental, tar bort sårbara attributer från user och item
 public class RentalResponseDTO {
     private Integer id;
     private LocalDate startDate;
@@ -55,12 +56,29 @@ public class RentalResponseDTO {
         private String firstName;
         private String lastName;
 
-        public Integer getId() { return id; }
-        public void setId(Integer id) { this.id = id; }
-        public String getFirstName() { return this.firstName = firstName; }
-        public void setFirstName(String fullName) { this.firstName = fullName; }
-        public String getLastName() { return this.lastName = lastName; }
-        public void setLastName(String lastName) { this.lastName = lastName; }
+        public Integer getId() {
+            return id;
+        }
+
+        public void setId(Integer id) {
+            this.id = id;
+        }
+
+        public String getFirstName() {
+            return this.firstName = firstName;
+        }
+
+        public void setFirstName(String fullName) {
+            this.firstName = fullName;
+        }
+
+        public String getLastName() {
+            return this.lastName = lastName;
+        }
+
+        public void setLastName(String lastName) {
+            this.lastName = lastName;
+        }
     }
 
     //Skapar en summering av Item och visar i response för GET /api/rental utan att läcka andra sårbara attributer från Item.
@@ -68,9 +86,20 @@ public class RentalResponseDTO {
         private Integer id;
         private String name;
 
-        public Integer getId() { return id; }
-        public void setId(Integer id) { this.id = id; }
-        public String getName() { return name; }
-        public void setName(String name) { this.name = name; }
+        public Integer getId() {
+            return id;
+        }
+
+        public void setId(Integer id) {
+            this.id = id;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
     }
 }

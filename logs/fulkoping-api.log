@@ -482,3 +482,60 @@
 2025-10-17 13:48:15.962 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.69 seconds (process running for 1.878)
 2025-10-17 13:48:22.176 [http-nio-8080-exec-1] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
 2025-10-17 13:55:51.374 [http-nio-8080-exec-4] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 1
+2025-10-17 14:23:41.244 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Starting Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication using Java 21.0.8 with PID 49891 (/Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen/target/classes started by isaclarsen in /Users/isaclarsen/Library/CloudStorage/GoogleDrive-isac.larsen@gritacademy.se/Min enhet/year2/Java Webservices/jd24-webservice-fulkopingsuthyrning-isaclarsen)
+2025-10-17 14:23:41.245 [main] DEBUG o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-10-17 14:23:41.245 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - No active profile set, falling back to 1 default profile: "default"
+2025-10-17 14:23:41.751 [main] DEBUG o.i.j.security.AuthenticationFilter - Filter 'authenticationFilter' configured for use
+2025-10-17 14:23:42.900 [main] INFO  o.i.j.Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication - Started Jd24WebserviceFulkopingsuthyrningIsaclarsenApplication in 1.8 seconds (process running for 2.001)
+2025-10-17 14:24:07.215 [http-nio-8080-exec-1] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:24:34.167 [http-nio-8080-exec-3] INFO  o.i.j.controller.RentalController - GET request to /api/rental called with id: 1
+2025-10-17 14:26:28.913 [http-nio-8080-exec-5] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 6 and Item ID: 3
+2025-10-17 14:26:28.922 [http-nio-8080-exec-5] WARN  o.i.j.service.RentalService - Item with id 3 not found
+2025-10-17 14:26:57.697 [http-nio-8080-exec-7] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 6 and Item ID: 4
+2025-10-17 14:26:57.719 [http-nio-8080-exec-7] WARN  o.i.j.service.RentalService - User with id 6 not found
+2025-10-17 14:27:16.026 [http-nio-8080-exec-8] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 4 and Item ID: 4
+2025-10-17 14:27:16.117 [http-nio-8080-exec-8] INFO  o.i.j.service.RentalService - Successfully created new rental with ID: 8
+2025-10-17 14:27:28.057 [http-nio-8080-exec-9] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 4 and Item ID: 4
+2025-10-17 14:27:28.086 [http-nio-8080-exec-9] WARN  o.i.j.service.RentalService - Item with id: 4is already rented out between 2025-10-22 and 2025-10-26
+2025-10-17 14:27:41.598 [http-nio-8080-exec-10] INFO  o.i.j.controller.RentalController - POST request recieved to create a rental for User ID: 4 and Item ID: 4
+2025-10-17 14:27:41.643 [http-nio-8080-exec-10] INFO  o.i.j.service.RentalService - Successfully created new rental with ID: 9
+2025-10-17 14:30:07.646 [http-nio-8080-exec-3] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:30:55.207 [http-nio-8080-exec-4] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:32:02.056 [http-nio-8080-exec-9] INFO  o.i.j.controller.RentalController - PUT request recieved to /api/rental called with id: 7
+2025-10-17 14:32:02.080 [http-nio-8080-exec-9] INFO  o.i.j.service.RentalService - Rental successfully updated with id: 7
+2025-10-17 14:32:07.736 [http-nio-8080-exec-10] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:32:38.284 [http-nio-8080-exec-2] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:32:48.005 [http-nio-8080-exec-1] INFO  o.i.j.controller.RentalController - DELETE request recieved to /api/rental called with id: 9
+2025-10-17 14:32:48.033 [http-nio-8080-exec-1] INFO  o.i.j.service.RentalService - Rental successfully deleted with id: 9
+2025-10-17 14:32:53.660 [http-nio-8080-exec-3] DEBUG o.i.j.controller.RentalController - GET request to /api/rental called
+2025-10-17 14:35:05.933 [http-nio-8080-exec-5] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-17 14:35:17.310 [http-nio-8080-exec-7] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-17 14:35:32.347 [http-nio-8080-exec-8] DEBUG o.i.j.controller.UserController - GET to /api/user called with ID: 2
+2025-10-17 14:37:39.134 [http-nio-8080-exec-2] INFO  o.i.j.controller.UserController - POST to /api/user with ID: null
+2025-10-17 14:37:39.144 [http-nio-8080-exec-2] INFO  o.i.j.service.UserService - User successfully saved with id: 5
+2025-10-17 14:37:39.144 [http-nio-8080-exec-2] INFO  o.i.j.controller.UserController - User successfully created with ID: 5
+2025-10-17 14:37:46.824 [http-nio-8080-exec-1] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-17 14:39:04.427 [http-nio-8080-exec-6] INFO  o.i.j.service.UserService - User successfully updated with id: 5
+2025-10-17 14:39:04.438 [http-nio-8080-exec-6] INFO  o.i.j.controller.UserController - User updated with id: 5
+2025-10-17 14:39:08.413 [http-nio-8080-exec-5] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-17 14:39:40.834 [http-nio-8080-exec-7] INFO  o.i.j.service.UserService - User successfully deleted with id: 5
+2025-10-17 14:39:40.845 [http-nio-8080-exec-7] INFO  o.i.j.controller.UserController - User deleted with ID: 5
+2025-10-17 14:39:44.160 [http-nio-8080-exec-8] DEBUG o.i.j.controller.UserController - GET to /api/user called with firstName: null and lastName: null
+2025-10-17 14:40:12.491 [http-nio-8080-exec-9] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null
+2025-10-17 14:40:31.887 [http-nio-8080-exec-10] DEBUG o.i.j.controller.ItemController - GET to /api/item called with ID: 2
+2025-10-17 14:40:31.895 [http-nio-8080-exec-10] WARN  o.i.j.service.ItemService - Item with id 2 not found
+2025-10-17 14:40:34.363 [http-nio-8080-exec-2] DEBUG o.i.j.controller.ItemController - GET to /api/item called with ID: 3
+2025-10-17 14:40:34.372 [http-nio-8080-exec-2] WARN  o.i.j.service.ItemService - Item with id 3 not found
+2025-10-17 14:40:35.254 [http-nio-8080-exec-1] DEBUG o.i.j.controller.ItemController - GET to /api/item called with ID: 4
+2025-10-17 14:40:37.653 [http-nio-8080-exec-3] DEBUG o.i.j.controller.ItemController - GET to /api/item called with ID: 11
+2025-10-17 14:42:42.309 [http-nio-8080-exec-5] INFO  o.i.j.controller.ItemController - POST to /api/item: Hammare
+2025-10-17 14:42:42.318 [http-nio-8080-exec-5] INFO  o.i.j.service.ItemService - Item successfully saved with id: 12
+2025-10-17 14:42:42.323 [http-nio-8080-exec-5] INFO  o.i.j.controller.ItemController - Hammare Created with id: 12
+2025-10-17 14:43:25.333 [http-nio-8080-exec-7] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null
+2025-10-17 14:43:58.341 [http-nio-8080-exec-10] INFO  o.i.j.service.ItemService - Item successfully updated with id: 12
+2025-10-17 14:43:58.350 [http-nio-8080-exec-10] INFO  o.i.j.controller.ItemController - Hammare Updated with id: 12
+2025-10-17 14:44:02.098 [http-nio-8080-exec-2] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null
+2025-10-17 14:50:19.324 [http-nio-8080-exec-4] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null
+2025-10-17 14:50:23.408 [http-nio-8080-exec-6] INFO  o.i.j.service.ItemService - Item successfully deleted with id: 12
+2025-10-17 14:50:23.417 [http-nio-8080-exec-6] INFO  o.i.j.controller.ItemController - Item deleted with id: 12
+2025-10-17 14:50:26.068 [http-nio-8080-exec-5] DEBUG o.i.j.controller.ItemController - GET to /api/item called with name: null and category: null

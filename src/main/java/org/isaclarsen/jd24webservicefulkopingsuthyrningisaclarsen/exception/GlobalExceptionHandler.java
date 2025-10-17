@@ -36,7 +36,7 @@ public class GlobalExceptionHandler {
         pd.setTitle("Validation Failed");
         pd.setDetail("One or more fields are invalid");
 
-        if(e.getMessage().contains("Condition")){
+        if (e.getMessage().contains("Condition")) {
             pd.setProperty("errors", "Condition must be either NEW, GOOD or WORN");
         }
         return pd;

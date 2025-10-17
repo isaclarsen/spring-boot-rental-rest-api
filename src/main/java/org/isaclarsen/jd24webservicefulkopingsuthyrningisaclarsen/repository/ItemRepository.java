@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface ItemRepository extends JpaRepository<Item, Integer> {
     List<Item> findByNameAndCategory(String name, String category);
+
     List<Item> findByName(String name);
+
     List<Item> findByCategory(String category);
 }

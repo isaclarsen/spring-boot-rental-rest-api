@@ -28,35 +28,35 @@ public class UserService {
                 });
     }
 
-    public List<User> searchUser(String firstName, String lastName){
+    public List<User> searchUser(String firstName, String lastName) {
         boolean hasFirstName = firstName != null && !firstName.isBlank();
         boolean hasLastName = lastName != null && !lastName.isBlank();
 
-        if(hasFirstName && hasLastName){
+        if (hasFirstName && hasLastName) {
             return userRepository.findByFirstNameAndLastName(firstName, lastName);
         } else if (hasFirstName) {
             return userRepository.findByFirstName(firstName);
-        }else if (hasLastName) {
+        } else if (hasLastName) {
             return userRepository.findByLastName(lastName);
-        }else{
+        } else {
             return userRepository.findAll();
         }
     }
 
-    public User addUser(User user){
+    public User addUser(User user) {
         User savedUser = userRepository.save(user);
         logger.info("User successfully saved with id: {}", savedUser.getId());
         return savedUser;
     }
 
-    public User updateUser(User user){
+    public User updateUser(User user) {
         //Om user inte hittad av ID finns inte user
         findUserById(user.getId());
         logger.info("User successfully updated with id: {}", user.getId());
         return userRepository.save(user);
     }
 
-    public void deleteUser(Integer id){
+    public void deleteUser(Integer id) {
         User userToDelete = findUserById(id);
         logger.info("User successfully deleted with id: {}", userToDelete.getId());
         userRepository.delete(userToDelete);

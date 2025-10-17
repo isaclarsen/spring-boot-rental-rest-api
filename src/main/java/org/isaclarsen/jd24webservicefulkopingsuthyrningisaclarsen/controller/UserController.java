@@ -52,8 +52,8 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<User>> searchUser(
             @Parameter(description = "Filter users by first name") @RequestParam(required = false) String firstName,
-            @Parameter(description = "Filter users by last name")@RequestParam(required = false) String lastName
-    ){
+            @Parameter(description = "Filter users by last name") @RequestParam(required = false) String lastName
+    ) {
         logger.debug("GET to /api/user called with firstName: {} and lastName: {}", firstName, lastName);
         return ResponseEntity.ok(userService.searchUser(firstName, lastName));
     }
@@ -81,7 +81,7 @@ public class UserController {
     })
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> findUserById(@Min(1) @PathVariable Integer id){
+    public ResponseEntity<User> findUserById(@Min(1) @PathVariable Integer id) {
         logger.debug("GET to /api/user called with ID: {}", id);
         return ResponseEntity.ok(userService.findUserById(id));
     }
@@ -109,7 +109,7 @@ public class UserController {
     })
 
     @PostMapping
-    public ResponseEntity<User> createUser(@Valid @RequestBody User user){
+    public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
         logger.info("POST to /api/user with ID: {}", user.getId());
         User savedUser = userService.addUser(user);
         logger.info("User successfully created with ID: {}", savedUser.getId());
@@ -144,7 +144,7 @@ public class UserController {
     })
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable @Min(1) Integer id, @Valid @RequestBody User user){
+    public ResponseEntity<User> updateUser(@PathVariable @Min(1) Integer id, @Valid @RequestBody User user) {
         user.setId(id);
         User updatedUser = userService.updateUser(user);
         logger.info("User updated with id: {}", updatedUser.getId());
@@ -173,7 +173,7 @@ public class UserController {
     })
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Integer id){
+    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
         userService.deleteUser(id);
         logger.info("User deleted with ID: {}", id);
         return ResponseEntity.noContent().build();

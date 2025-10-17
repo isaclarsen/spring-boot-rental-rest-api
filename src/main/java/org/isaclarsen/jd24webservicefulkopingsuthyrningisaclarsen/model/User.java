@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-//Attributerna klara, validera mer med annotations.
 @Entity
 public class User {
 
@@ -36,7 +35,7 @@ public class User {
     )
     private String phone;
 
-    public User(Integer id, String firstName, String lastName, String email, String phone){
+    public User(Integer id, String firstName, String lastName, String email, String phone) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -44,7 +43,7 @@ public class User {
         this.phone = phone;
     }
 
-    public User(){
+    public User() {
     }
 
     public Integer getId() {

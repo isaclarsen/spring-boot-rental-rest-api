@@ -52,7 +52,7 @@ public class ItemController {
     public ResponseEntity<List<Item>> searchItems(
             @Parameter(description = "Filter items by name") @RequestParam(required = false) String name,
             @Parameter(description = "Filter items by category") @RequestParam(required = false) String category
-    ){
+    ) {
         logger.debug("GET to /api/item called with name: {} and category: {}", name, category);
         return ResponseEntity.ok(itemService.searchItem(name, category));
     }
@@ -80,7 +80,7 @@ public class ItemController {
     })
 
     @GetMapping("/{id}")
-    public ResponseEntity<Item> findItemById(@Min(1) @PathVariable Integer id){
+    public ResponseEntity<Item> findItemById(@Min(1) @PathVariable Integer id) {
         logger.debug("GET to /api/item called with ID: {}", id);
         return ResponseEntity.ok(itemService.findItemById(id));
     }
@@ -108,7 +108,7 @@ public class ItemController {
     })
 
     @PostMapping
-    public ResponseEntity<Item> addItem(@Valid @RequestBody Item item){
+    public ResponseEntity<Item> addItem(@Valid @RequestBody Item item) {
         logger.info("POST to /api/item: {}", item.getName());
         Item savedItem = itemService.addItem(item);
         logger.info("{} Created with id: {}", item.getName(), savedItem.getId());
@@ -143,7 +143,7 @@ public class ItemController {
     })
 
     @PutMapping("/{id}")
-    public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item){
+    public ResponseEntity<Item> updateItem(@PathVariable @Min(1) Integer id, @Valid @RequestBody Item item) {
         //Säkerställer så att rätt Item uppdateras
         item.setId(id);
         Item updatedItem = itemService.updateItem(item);
@@ -173,7 +173,7 @@ public class ItemController {
     })
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteItem(@PathVariable Integer id){
+    public ResponseEntity<Void> deleteItem(@PathVariable Integer id) {
         itemService.deleteItem(id);
         logger.info("Item deleted with id: {}", id);
         return ResponseEntity.noContent().build();

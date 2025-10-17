@@ -5,6 +5,7 @@ import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.Rental;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.User;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.CreateRentalRequestDTO;
 import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.RentalResponseDTO;
+import org.isaclarsen.jd24webservicefulkopingsuthyrningisaclarsen.model.dto.rental.UpdateRentalRequestDTO;
 import org.springframework.stereotype.Component;
 
 import java.util.function.Function;
@@ -12,7 +13,7 @@ import java.util.function.Function;
 //Klassen är en mapper funktion för rentalDTO
 @Component
 public class RentalDTOMapper implements Function<Rental, RentalResponseDTO> {
-    //Rental entitet -> DTO
+    //Rental entitet -> RentalDTO
     @Override
     public RentalResponseDTO apply(Rental rental) {
         RentalResponseDTO responseDTO = new RentalResponseDTO();
@@ -35,7 +36,7 @@ public class RentalDTOMapper implements Function<Rental, RentalResponseDTO> {
         return responseDTO;
     }
 
-    //DTO -> Rental entitet
+    //RentalDTO -> Rental entitet
     public Rental toEntity(CreateRentalRequestDTO createRentalRequestDTO, User user, Item tem) {
         Rental rental = new Rental();
         rental.setStartDate(createRentalRequestDTO.getStartDate());
@@ -45,5 +46,11 @@ public class RentalDTOMapper implements Function<Rental, RentalResponseDTO> {
         rental.setItem(tem);
 
         return rental;
+    }
+
+    //Rental Entitet -> updateRentalRequestDTO
+    public void updateEntityFromDTO(Rental rental, UpdateRentalRequestDTO updateRentalRequestDTO) {
+        rental.setStartDate(updateRentalRequestDTO.getStartDate());
+        rental.setEndDate(updateRentalRequestDTO.getEndDate());
     }
 }

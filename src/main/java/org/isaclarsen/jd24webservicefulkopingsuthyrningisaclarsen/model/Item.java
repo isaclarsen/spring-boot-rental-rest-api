@@ -29,7 +29,7 @@ public class Item {
     @Min(value = 10, message = "Item cost must be equal to or greater than 10kr")
     private Integer pricePerDay;
 
-    @Column(name = "item_condition",  nullable = false)
+    @Column(name = "item_condition", nullable = false)
     @NotNull(message = "Condition must be either NEW, GOOD or WORN")
     @Enumerated(EnumType.STRING)
     private Condition condition;
